@@ -98,3 +98,22 @@ button, input { font: inherit; }
   .mobile-content-photo { display: block; margin-top: 26px; }
   .mobile-content-photo img { width: 100%; height: auto; }
 }
+
+
+/* Original homepage footer and cookie notice */
+.site-footer { background: #212121; color: #fff; text-align: center; }
+.site-footer p { margin: 0; padding: 22px 18px; font-size: 13px; line-height: 1.6; }
+.site-footer a { color: rgba(255,255,255,.85); }
+.site-footer a:hover { color: #fff; }
+.footer-mobile { display: none; }
+.cookie-consent { position: fixed; z-index: 90; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 16px 28px; background: #fff; color: #333; box-shadow: 0 -2px 14px rgba(0,0,0,.12); }
+.cookie-consent[hidden] { display: none; }
+.cookie-consent p { max-width: 900px; margin: 0; font-size: 13px; line-height: 1.5; }
+.cookie-consent p a { margin-left: 8px; color: var(--green); text-decoration: underline; }
+.cookie-accept { flex: 0 0 auto; padding: 10px 20px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
+@media (max-width: 767px) {
+  .footer-desktop { display: none; }
+  .footer-mobile { display: block; }
+  .site-footer p { padding: 20px 18px; }
+  .cookie-consent { display: none; }
+}
