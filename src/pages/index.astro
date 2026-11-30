@@ -22,7 +22,6 @@ const assets = site + '/wp-content/uploads/';
         <a href="#login" class="login-link">♙ Inloggen</a>
       </div>
     </div>
-
     <header class="site-header">
       <div class="container header-inner">
         <a class="logo" href="/" aria-label="Holtens Ondernemershus home">
@@ -31,33 +30,33 @@ const assets = site + '/wp-content/uploads/';
         <nav class="desktop-nav" aria-label="Hoofdnavigatie">
           <a class="active" href="/">Home</a>
           <div class="nav-item">
-            <a href="/over-het-holtens-ondernemershus/">Over</a>
-            <div class="dropdown"><a href="/over-het-holtens-ondernemershus/">Holtens Ondernemershus</a></div>
+            <a href={site + '/over-het-holtens-ondernemershus/'}>Over</a>
+            <div class="dropdown"><a href={site + '/over-het-holtens-ondernemershus/'}>Holtens Ondernemershus</a></div>
           </div>
           <div class="nav-item">
-            <a href="/de-ondernemers/">Ondernemers</a>
-            <div class="dropdown"><a href="/de-ondernemers/">Deelnemers</a></div>
+            <a href={site + '/de-ondernemers/'}>Ondernemers</a>
+            <div class="dropdown"><a href={site + '/de-ondernemers/'}>Deelnemers</a></div>
           </div>
           <div class="nav-item">
             <a href="#">Faciliteiten</a>
             <div class="dropdown">
-              <a href="/kantoorruimte-huren/">Kantoorruimte huren</a>
-              <a href="/postbus-huren/">Postbus huren</a>
-              <a href="/vestigingsadres-wijzigen/">Vestigingsadres wijzigen</a>
+              <a href={site + '/kantoorruimte-huren/'}>Kantoorruimte huren</a>
+              <a href={site + '/postbus-huren/'}>Postbus huren</a>
+              <a href={site + '/vestigingsadres-wijzigen/'}>Vestigingsadres wijzigen</a>
             </div>
           </div>
-          <a href="/contact/">Contact</a>
+          <a href={site + '/contact/'}>Contact</a>
         </nav>
         <button class="menu-toggle" aria-label="Menu openen" aria-expanded="false">☰</button>
       </div>
       <nav class="mobile-nav" aria-label="Mobiele navigatie">
         <a href="/">Home</a>
-        <a href="/over-het-holtens-ondernemershus/">Over – Holtens Ondernemershus</a>
-        <a href="/de-ondernemers/">Ondernemers – Deelnemers</a>
-        <a href="/kantoorruimte-huren/">Kantoorruimte huren</a>
-        <a href="/postbus-huren/">Postbus huren</a>
-        <a href="/vestigingsadres-wijzigen/">Vestigingsadres wijzigen</a>
-        <a href="/contact/">Contact</a>
+        <a href={site + '/over-het-holtens-ondernemershus/'}>Over – Holtens Ondernemershus</a>
+        <a href={site + '/de-ondernemers/'}>Ondernemers – Deelnemers</a>
+        <a href={site + '/kantoorruimte-huren/'}>Kantoorruimte huren</a>
+        <a href={site + '/postbus-huren/'}>Postbus huren</a>
+        <a href={site + '/vestigingsadres-wijzigen/'}>Vestigingsadres wijzigen</a>
+        <a href={site + '/contact/'}>Contact</a>
       </nav>
     </header>
 
@@ -70,33 +69,25 @@ const assets = site + '/wp-content/uploads/';
       </section>
 
       <section class="intro-section">
-        <div class="container intro-grid">
-          <div class="intro-copy">
-            <p class="eyebrow">De kracht van</p>
-            <h1>Samenwerken</h1>
-            <p class="lead">“Zakelijk succes creëer je samen!” Onder dat motto werken de ondernemers in het Holtens Ondernemershus. Zij inspireren en versterken elkaar. Ze delen, wanneer dat mogelijk is, hun kennis. Kortom: ze benutten de kracht van samenwerking.</p>
-            <p>Ben jij de zolderkamer of je te kleine kantoor ontgroeid en wil je in een professionele omgeving je bedrijf verder ontwikkelen? Dan ben je bij het Holtens Ondernemershus aan het juiste adres! Midden in het centrum van Holten vind je hier mooi uitgeruste flexplekken en verzorgde kantoorruimtes.</p>
-          </div>
-          <div class="intro-photo">
-            <img src={assets + 'hoh05.png'} alt="Holtens Ondernemershus" width="600" height="480" />
-          </div>
+        <div class="container intro-copy">
+          <p class="eyebrow">De kracht van</p>
+          <h1>Samenwerken</h1>
+          <p class="lead">“Zakelijk succes creëer je samen!” Onder dat motto werken de ondernemers in het Holtens Ondernemershus. Zij inspireren en versterken elkaar. Ze delen, wanneer dat mogelijk is, hun kennis. Kortom: ze benutten de kracht van samenwerking.</p>
+          <p>Ben jij de zolderkamer of je te kleine kantoor ontgroeid en wil je in een professionele omgeving je bedrijf verder ontwikkelen? Dan ben je bij het Holtens Ondernemershus aan het juiste adres! Midden in het centrum van Holten vind je hier mooi uitgeruste flexplekken en verzorgde kantoorruimtes.</p>
         </div>
       </section>
 
       <section class="facilities" aria-label="Faciliteiten">
         <div class="container facility-grid">
-          <div class="facility">
-            <span class="facility-icon" aria-hidden="true">⌁</span>
-            <h2>Wifi</h2>
-          </div>
-          <div class="facility">
-            <span class="facility-icon" aria-hidden="true">▣</span>
-            <h2>Werkplekken</h2>
-          </div>
-          <div class="facility">
-            <span class="facility-icon" aria-hidden="true">⌖</span>
-            <h2>Parkeerplaatsen</h2>
-          </div>
+          <div class="facility"><span class="facility-icon" aria-hidden="true">⌁</span><h2>Wifi</h2></div>
+          <div class="facility"><span class="facility-icon" aria-hidden="true">▣</span><h2>Werkplekken</h2></div>
+          <div class="facility"><span class="facility-icon" aria-hidden="true">⌖</span><h2>Parkeerplaatsen</h2></div>
+        </div>
+      </section>
+
+      <section class="content-image">
+        <div class="container">
+          <img src={assets + 'hoh05.png'} alt="Holtens Ondernemershus" width="600" height="480" />
         </div>
       </section>
     </main>
