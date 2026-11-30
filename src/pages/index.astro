@@ -2,110 +2,164 @@
 import '../styles/global.css';
 
 const site = 'https://www.holtensondernemershus.nl';
-const assets = site + '/wp-content/uploads/';
+const uploads = site + '/wp-content/uploads/';
+const home = import.meta.env.BASE_URL;
+const nav = [
+  { label: 'Home', href: home },
+  { label: 'Over', href: site + '/over-het-holtens-ondernemershus/', children: [{ label: 'Holtens Ondernemershus', href: site + '/over-het-holtens-ondernemershus/' }] },
+  { label: 'Ondernemers', href: site + '/de-ondernemers/', children: [{ label: 'Deelnemers', href: site + '/de-ondernemers/' }] },
+  { label: 'Faciliteiten', href: '#', children: [
+    { label: 'Kantoorruimte huren', href: site + '/kantoorruimte-huren/' },
+    { label: 'Postbus huren', href: site + '/postbus-huren/' },
+    { label: 'Vestigingsadres wijzigen', href: site + '/vestigingsadres-wijzigen/' },
+  ] },
+  { label: 'Contact', href: site + '/contact/' },
+];
 ---
 <!doctype html>
 <html lang="nl-NL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Het Holtens Ondernemershuis is de plek waar Holtense zelfstandigen elkaar en anderen kunnen ontmoeten, samen kunnen werken en kennis kunnen delen." />
-    <meta name="theme-color" content="#ffffff" />
-    <meta property="og:title" content="Home - Holtens Ondernemershus" />
-    <meta property="og:description" content="Zakelijk succes creëer je samen!" />
-    <meta property="og:image" content={assets + 'voorpagina.jpg'} />
+    <meta name="description" content="Zakelijk succes creëer je samen! Ontdek Holtens Ondernemershus." />
+    <meta name="theme-color" content="#2aa883" />
     <title>Home - Holtens Ondernemershus</title>
   </head>
   <body>
     <div class="topbar">
-      <div class="container topbar-inner">
-        <a href="#login" class="login-link">♙ Inloggen</a>
+      <div class="site-container topbar-inner">
+        <a href="#jeg_loginform" class="login-link"><span aria-hidden="true">♙</span> Inloggen</a>
       </div>
     </div>
+
     <header class="site-header">
-      <div class="container header-inner">
-        <a class="logo" href="/" aria-label="Holtens Ondernemershus home">
-          <img src={assets + 'HOH-2026-woordmerk-logo-groen.png'} alt="Holtens Ondernemershus" width="287" height="101" />
+      <div class="site-container desktop-header">
+        <a class="desktop-logo" href={home} aria-label="Holtens Ondernemershus">
+          <img src={uploads + 'HOH-2026-woordmerk-logo-groen.png'} alt="Holtens Ondernemershus" width="287" height="101" />
         </a>
         <nav class="desktop-nav" aria-label="Hoofdnavigatie">
-          <a class="active" href="/">Home</a>
-          <div class="nav-item">
-            <a href={site + '/over-het-holtens-ondernemershus/'}>Over</a>
-            <div class="dropdown"><a href={site + '/over-het-holtens-ondernemershus/'}>Holtens Ondernemershus</a></div>
-          </div>
-          <div class="nav-item">
-            <a href={site + '/de-ondernemers/'}>Ondernemers</a>
-            <div class="dropdown"><a href={site + '/de-ondernemers/'}>Deelnemers</a></div>
-          </div>
-          <div class="nav-item">
-            <a href="#">Faciliteiten</a>
-            <div class="dropdown">
-              <a href={site + '/kantoorruimte-huren/'}>Kantoorruimte huren</a>
-              <a href={site + '/postbus-huren/'}>Postbus huren</a>
-              <a href={site + '/vestigingsadres-wijzigen/'}>Vestigingsadres wijzigen</a>
+          {nav.map((item) => (
+            <div class:list={['nav-item', { 'has-children': item.children }]}>
+              <a class:list={{ current: item.label === 'Home' }} href={item.href}>{item.label}</a>
+              {item.children && <div class="dropdown">{item.children.map((child) => <a href={child.href}>{child.label}</a>)}</div>}
             </div>
-          </div>
-          <a href={site + '/contact/'}>Contact</a>
+          ))}
         </nav>
-        <button class="menu-toggle" aria-label="Menu openen" aria-expanded="false">☰</button>
       </div>
+
+      <div class="mobile-header">
+        <button class="mobile-menu-button" type="button" aria-label="Show Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <a class="mobile-logo" href={home} aria-label="Holtens Ondernemershus">
+          <img src={uploads + 'HOH-2026-woordmerk-logo-wit.png'} alt="Holtens Ondernemershus" width="287" height="101" />
+        </a>
+        <button class="search-button" type="button" aria-label="Zoeken"><span class="search-glass"></span></button>
+        <form class="mobile-search" action={site + '/'} method="get">
+          <input name="s" type="search" placeholder="Zoeken..." aria-label="Zoeken" />
+          <button type="submit" aria-label="Zoekopdracht uitvoeren">⌕</button>
+        </form>
+      </div>
+
       <nav class="mobile-nav" aria-label="Mobiele navigatie">
-        <a href="/">Home</a>
-        <a href={site + '/over-het-holtens-ondernemershus/'}>Over – Holtens Ondernemershus</a>
-        <a href={site + '/de-ondernemers/'}>Ondernemers – Deelnemers</a>
-        <a href={site + '/kantoorruimte-huren/'}>Kantoorruimte huren</a>
-        <a href={site + '/postbus-huren/'}>Postbus huren</a>
-        <a href={site + '/vestigingsadres-wijzigen/'}>Vestigingsadres wijzigen</a>
-        <a href={site + '/contact/'}>Contact</a>
+        {nav.map((item) => (
+          <div class="mobile-nav-item">
+            <a href={item.href}>{item.label}</a>
+            {item.children && <div class="mobile-submenu">{item.children.map((child) => <a href={child.href}>{child.label}</a>)}</div>}
+          </div>
+        ))}
       </nav>
     </header>
 
     <main>
-      <section class="hero" style={'--hero-image: url("' + assets + 'header-w.jpg")'}>
-        <div class="hero-shade"></div>
-        <div class="container hero-content">
-          <img class="hero-logo" src={assets + 'HOH-2026-woordmerk-logo-wit.png'} alt="Holtens Ondernemershus" />
-        </div>
+      <section class="hero" aria-label="Holtens Ondernemershus">
+        <div class="hero-desktop-space"></div>
+        <div class="hero-mobile-space"></div>
       </section>
 
-      <section class="intro-section">
-        <div class="container intro-copy">
-          <p class="eyebrow">De kracht van</p>
-          <h1>Samenwerken</h1>
-          <p class="lead">“Zakelijk succes creëer je samen!” Onder dat motto werken de ondernemers in het Holtens Ondernemershus. Zij inspireren en versterken elkaar. Ze delen, wanneer dat mogelijk is, hun kennis. Kortom: ze benutten de kracht van samenwerking.</p>
-          <p>Ben jij de zolderkamer of je te kleine kantoor ontgroeid en wil je in een professionele omgeving je bedrijf verder ontwikkelen? Dan ben je bij het Holtens Ondernemershus aan het juiste adres! Midden in het centrum van Holten vind je hier mooi uitgeruste flexplekken en verzorgde kantoorruimtes.</p>
-        </div>
-      </section>
+      <section class="home-content">
+        <div class="site-container content-grid">
+          <div class="intro-copy">
+            <h3>De kracht van</h3>
+            <h1>Samenwerken</h1>
+            <div class="intro-text">
+              <p>“Zakelijk succes creëer je samen!” Onder dat motto werken de ondernemers in het Holtens Ondernemershus. Zij inspireren en versterken elkaar. Ze delen, wanneer dat mogelijk is, hun kennis. Kortom: ze benutten de kracht van samenwerking.</p>
+              <p>Ben jij de zolderkamer of je te kleine kantoor ontgroeid en wil je in een professionele omgeving je bedrijf verder ontwikkelen? Dan ben je bij het Holtens Ondernemershus aan het juiste adres! Midden in het centrum van Holten vind je hier mooi uitgeruste flexplekken en verzorgde kantoorruimtes.</p>
+            </div>
+          </div>
 
-      <section class="facilities" aria-label="Faciliteiten">
-        <div class="container facility-grid">
-          <div class="facility"><span class="facility-icon" aria-hidden="true">⌁</span><h2>Wifi</h2></div>
-          <div class="facility"><span class="facility-icon" aria-hidden="true">▣</span><h2>Werkplekken</h2></div>
-          <div class="facility"><span class="facility-icon" aria-hidden="true">⌖</span><h2>Parkeerplaatsen</h2></div>
+          <div class="visual-column desktop-only">
+            <div class="features">
+              <div class="feature">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18a28 28 0 0 1 38 0M11 25a19 19 0 0 1 26 0M18 32a9 9 0 0 1 12 0M24 40h.01" /></svg>
+                <h2>Wifi</h2>
+              </div>
+              <div class="feature">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="8" width="34" height="25" rx="2"/><path d="M3 39h42M19 33l-2 6m14-6 2 6"/></svg>
+                <h2>Werkplekken</h2>
+              </div>
+              <div class="feature">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 28l4-12h26l4 12v10H7zM11 28h26M14 38v3m20-3v3M12 16l3-7h18l3 7"/><circle cx="15" cy="32" r="2"/><circle cx="33" cy="32" r="2"/></svg>
+                <h2>Parkeerplaatsen</h2>
+              </div>
+            </div>
+            <img class="content-photo" src={uploads + 'hoh05.png'} alt="Holtens Ondernemershus" width="600" height="480" />
+          </div>
         </div>
-      </section>
-
-      <section class="content-image">
-        <div class="container">
-          <img src={assets + 'hoh05.png'} alt="Holtens Ondernemershus" width="600" height="480" />
+        <div class="mobile-content-photo">
+          <img src={uploads + 'hoh05.png'} alt="Holtens Ondernemershus" width="600" height="480" />
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p>© 2026 Holtens Ondernemershus. Realisatie: <a href="https://www.max-media.nl/" target="_blank" rel="noopener noreferrer">Max-Media | Webdesign</a></p>
+    <div class="login-modal" id="jeg_loginform" aria-hidden="true">
+      <div class="login-dialog" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <a class="modal-close" href="#" aria-label="Sluiten">×</a>
+        <h2 id="login-title">Welkom bij HOH!</h2>
+        <p>Log hieronder in met je HOH account</p>
+        <form>
+          <input type="text" name="username" placeholder="Gebruikersnaam" autocomplete="username" />
+          <input type="password" name="password" placeholder="Wachtwoord" autocomplete="current-password" />
+          <label class="remember"><input type="checkbox" name="remember_me" /> Onthouden</label>
+          <button type="submit">Inloggen</button>
+        </form>
+        <a class="forgot-link" href="#jeg_forgotform">Wachtwoord vergeten</a>
       </div>
-    </footer>
+    </div>
+    <div class="forgot-modal" id="jeg_forgotform" aria-hidden="true">
+      <div class="login-dialog" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+        <a class="modal-close" href="#" aria-label="Sluiten">×</a>
+        <h2 id="forgot-title">Wachtwoord vergeten?</h2>
+        <p>Geef je email adres of gebruikersnaam in.</p>
+        <form><input type="text" name="user_login" placeholder="Je email of gebruikersnaam" /><button type="submit">Wachtwoord reset</button></form>
+        <a class="forgot-link" href="#jeg_loginform">Inloggen</a>
+      </div>
+    </div>
 
     <script>
-      const toggle = document.querySelector('.menu-toggle');
+      const menuButton = document.querySelector('.mobile-menu-button');
       const mobileNav = document.querySelector('.mobile-nav');
-      toggle?.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!open));
-        mobileNav?.classList.toggle('is-open', !open);
+      menuButton?.addEventListener('click', () => {
+        const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!expanded));
+        mobileNav?.classList.toggle('is-open', !expanded);
       });
+      const searchButton = document.querySelector('.search-button');
+      searchButton?.addEventListener('click', () => document.querySelector('.mobile-search')?.classList.toggle('is-open'));
+      document.querySelectorAll('.login-modal, .forgot-modal').forEach((modal) => {
+        modal.addEventListener('click', (event) => {
+          if (event.target === modal || event.target.closest('.modal-close')) {
+            if (event.target.closest('.modal-close')) event.preventDefault();
+            window.location.hash = '';
+          }
+        });
+      });
+      window.addEventListener('hashchange', () => {
+        document.querySelectorAll('.login-modal, .forgot-modal').forEach((modal) => {
+          modal.setAttribute('aria-hidden', String('#' + modal.id !== window.location.hash));
+        });
+      });
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
     </script>
   </body>
 </html>
