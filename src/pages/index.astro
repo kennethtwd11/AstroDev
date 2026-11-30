@@ -112,6 +112,27 @@ const nav = [
       </section>
     </main>
 
+
+    <footer class="site-footer">
+      <div class="footer-desktop">
+        <p>© 2026 Holtens Ondernemershus. Realization:
+          <a href="https://www.max-media.nl/" target="_blank" rel="noopener noreferrer">Max-Media | Webdesign</a>
+        </p>
+      </div>
+      <div class="footer-mobile">
+        <p>© 2026 Holtens Ondernemershus<br />Realisatie:
+          <a href="https://www.max-media.nl/" target="_blank" rel="noopener noreferrer">Max-Media | Webdesign</a>
+        </p>
+      </div>
+    </footer>
+
+    <aside class="cookie-consent" aria-label="Cookie melding">
+      <p>Deze website maakt gebruik van cookies om ervoor te zorgen dat u de beste ervaring op onze website krijgt. Door onze site te gebruiken, stemt u in met cookies.
+        <a href={site + '/privacy/'} target="_blank" rel="noopener noreferrer">Kom meer te weten</a>
+      </p>
+      <button class="cookie-accept" type="button">Aanvaarden</button>
+    </aside>
+
     <div class="login-modal" id="jeg_loginform" aria-hidden="true">
       <div class="login-dialog" role="dialog" aria-modal="true" aria-labelledby="login-title">
         <a class="modal-close" href="#" aria-label="Sluiten">×</a>
@@ -137,6 +158,17 @@ const nav = [
     </div>
 
     <script>
+
+      const cookieConsent = document.querySelector('.cookie-consent');
+      const cookieAccept = document.querySelector('.cookie-accept');
+      if (cookieConsent && localStorage.getItem('hoh-cookie-accepted') === 'true') {
+        cookieConsent.hidden = true;
+      }
+      cookieAccept?.addEventListener('click', () => {
+        localStorage.setItem('hoh-cookie-accepted', 'true');
+        if (cookieConsent) cookieConsent.hidden = true;
+      });
+
       const menuButton = document.querySelector('.mobile-menu-button');
       const mobileNav = document.querySelector('.mobile-nav');
       menuButton?.addEventListener('click', () => {
