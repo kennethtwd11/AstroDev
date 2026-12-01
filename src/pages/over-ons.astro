@@ -1,6 +1,68 @@
 ---
 import '../styles/global.css';
-const title = 'Over ons';
+const base = '/AstroDev';
 ---
 <!doctype html>
-<html lang="nl-NL"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>{title} | Oude Nijeweme Steigers</title></head><body><header class="header"><a class="logo" href="/AstroDev/"><img src="/AstroDev/images/Logo.svg" alt="Oude Nijeweme Steigers en Bouw"/></a><nav><a href="/AstroDev/">Home</a><a href="/AstroDev/over-ons/">Over ons</a><a href="/AstroDev/steiger-huren/">Steiger huren</a><a href="/AstroDev/bouw/">Bouw</a><a href="/AstroDev/contact/">Contact</a></nav></header><main class="placeholder"><p class="eyebrow">OUDE NIJEWEME STEIGERS</p><h1>Over ons</h1><p>Deze pagina wordt later verder uitgewerkt.</p><a class="button dark" href="/AstroDev/">Terug naar home ↗</a></main></body></html>
+<html lang="nl-NL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Leer Oude Nijeweme Steigers en Bouw kennen: nuchter Twents, met korte lijnen en steigerverhuur door heel Nederland." />
+  <title>Over ons | Oude Nijeweme Steigers</title>
+</head>
+<body>
+<header class="header">
+  <a class="logo" href={base + '/'}><img src={base + '/images/Logo.svg'} alt="Oude Nijeweme Steigers en Bouw" /></a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href={base + '/'}>Home</a><a href={base + '/over-ons/'} aria-current="page">Over ons</a><a href={base + '/steiger-huren/'}>Steiger huren</a><a href={base + '/bouw/'}>Bouw</a><a href={base + '/contact/'}>Contact</a>
+  </nav>
+  <a class="cta" href={base + '/steiger-offerte-aanvragen/'}>Offerte aanvragen ↗</a>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">OUDE NIJEWEME STEIGERS EN BOUW</p>
+      <h1>GEWOON DOEN.</h1>
+      <p>We houden van gewoon doen. Jij wilt snel omhoog met een goede systeemsteiger. Wij regelen het. Met korte lijnen en één vast contactpersoon. Dat werkt het fijnst.</p>
+      <a class="button" href={base + '/steiger-offerte-aanvragen/'}>Offerte aanvragen ↗</a>
+    </div>
+  </section>
+  <section class="intro">
+    <div><p class="eyebrow">WIE WE ZIJN</p><h2>Nuchter Twents.<br /><span>Landelijk bereik.</span></h2></div>
+    <div>
+      <p class="lead">Wij verhuren steigers voor klein werk en grote projecten, door heel het land.</p>
+      <p>We houden van korte lijnen en eerlijk contact. Soms is een klus simpel, soms wat lastiger. We kijken mee op locatie en kiezen een praktische oplossing die past bij het werk.</p>
+    </div>
+  </section>
+  <section class="benefits">
+    <p class="eyebrow">WAT WE DOEN</p><h2>STEIGERWERK, GOED GEREGELD.</h2>
+    <div class="cards">
+      <article><b>01</b><h3>Gevel- en systeemsteigers</h3><p>Voor klein werk en grote projecten, afgestemd op de situatie en de klus.</p></article>
+      <article><b>02</b><h3>Trappentorens en randbeveiliging</h3><p>Praktische oplossingen om veilig en prettig op hoogte te werken.</p></article>
+      <article><b>03</b><h3>Montage en demontage</h3><p>Ons team bouwt zorgvuldig op en haalt alles na afloop weer vlot en netjes weg.</p></article>
+    </div>
+    <p>We werken met goed materiaal en bouwen zorgvuldig op. Liever één keer extra checken dan gedoe achteraf.</p>
+  </section>
+  <section class="about">
+    <img src={base + '/images/steigerdelen-klaar-voor-opbouw-door-ons-team.jpg'} alt="Steigerdelen klaar voor opbouw door het team" loading="lazy" />
+    <div><p class="eyebrow">ZO WERKEN WE</p><h2>Korte lijnen.<br />Duidelijke afspraken.</h2>
+      <p>Je belt, mailt of vult de vrijblijvende offerteaanvraag in. We denken met je mee en sturen een duidelijke offerte.</p>
+      <p>Daarna leveren we op tijd en bouwen we netjes op. Klaar met de klus? Dan halen we alles vlot en schoon op.</p>
+      <p>Verandert er iets in de planning, dan hoor je dat meteen. Dat vinden wij de normaalste zaak van de wereld.</p>
+    </div>
+  </section>
+  <section class="final-cta">
+    <div><p class="eyebrow">WAAROM OUDE NIJEWEME</p><h2>Nuchter Twents, snel schakelen en netjes op locatie.</h2><p>Steiger nodig? Laat het weten. We denken graag met je mee.</p></div>
+    <a class="button dark" href={base + '/steiger-offerte-aanvragen/'}>Offerte aanvragen ↗</a>
+  </section>
+</main>
+<footer>
+  <div class="footer-grid">
+    <div><img src={base + '/images/Logo.svg'} alt="Oude Nijeweme Steigers en Bouw" /><p>Wij zijn Oude Nijeweme Steigers en Bouw. Een nuchter Twents bedrijf. Geen ingewikkelde verhalen of onnodige poespas.</p></div>
+    <div><h3>Contact</h3><p><a href="tel:+31645715137">06-45715137</a><br /><a href="mailto:Info@oudenijewemesteigers.nl">Info@oudenijewemesteigers.nl</a></p><p>Sevenhuijsenlaan 9<br />7608 SV Almelo</p></div>
+    <div><h3>Openingstijden</h3><p>Ma t/m vr 07:00 tot 20:00 uur<br />Za en zo gesloten</p><a href="https://wa.me/31645715137">Stel je vraag via WhatsApp ↗</a></div>
+  </div>
+  <div class="copyright">© 2026 Oude Nijeweme Steigers en Bouw · <a href={base + '/cookiebeleid/'}>Cookiebeleid</a> · <a href={base + '/privacybeleid/'}>Privacybeleid</a></div>
+</footer>
+</body>
+</html>
