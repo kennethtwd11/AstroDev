@@ -1,6 +1,33 @@
 ---
 import '../styles/global.css';
-const title = 'Offerte aanvragen';
+const base = import.meta.env.BASE_URL;
+const img = (name) => base + '/images/' + name;
+const page = (name = '') => base + '/' + name;
 ---
 <!doctype html>
-<html lang="nl-NL"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>{title} | Oude Nijeweme Steigers</title></head><body><header class="header"><a class="logo" href="/AstroDev/"><img src="/AstroDev/images/Logo.svg" alt="Oude Nijeweme Steigers en Bouw"/></a><nav><a href="/AstroDev/">Home</a><a href="/AstroDev/over-ons/">Over ons</a><a href="/AstroDev/steiger-huren/">Steiger huren</a><a href="/AstroDev/bouw/">Bouw</a><a href="/AstroDev/contact/">Contact</a></nav></header><main class="placeholder"><p class="eyebrow">OUDE NIJEWEME STEIGERS</p><h1>Offerte aanvragen</h1><p>Deze pagina wordt later verder uitgewerkt.</p><a class="button dark" href="/AstroDev/">Terug naar home ↗</a></main></body></html>
+<html lang="nl-NL">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Vraag vrijblijvend een offerte aan voor een vaste systeemsteiger. Neem contact op en vertel ons over je project." /><meta name="theme-color" content="#0B121F" /><title>Steiger offerte aanvragen | Oude Nijeweme Steigers</title></head>
+<body>
+<header class="site-header">
+  <a class="brand" href={page()} aria-label="Oude Nijeweme Steigers - home"><img src={img('Logo.svg')} alt="Oude Nijeweme Steigers" /></a>
+  <nav aria-label="Hoofdnavigatie"><a href={page()}>Home</a><a href={page('over-ons/')}>Over ons</a><a href={page('steiger-huren/')}>Steiger huren</a><a href={page('bouw/')}>Bouw</a><a href={page('contact/')}>Contact</a></nav>
+  <a class="header-cta" href={page('steiger-offerte-aanvragen/')}>Offerte Aanvragen <span>↗</span></a>
+</header>
+<main>
+
+<section class="page-hero"><div class="page-hero-copy"><p class="hero-kicker">VRIJBLIJVEND EN ZONDER POESPAS</p><h1>OFFERTE AANVRAGEN</h1><p class="hero-lead">Praktische vrijstaande systeemsteigers, desgewenst inclusief opbouw. Vertel ons over je klus en we denken met je mee.</p><a class="orange-button" href="#offerte">Start je aanvraag <span>↓</span></a></div><img src={img('gevelsteiger-huren-woning-utrecht.jpg')} alt="Steiger bij een woningproject" /></section>
+<section class="quote-layout" id="offerte"><div><p class="section-kicker">SNEL EEN OFFERTE AANVRAGEN</p><h2>Wat heb je nodig?</h2><p>Bel of mail ons met de gegevens van je project. We bespreken samen welke steiger past en sturen je een duidelijke offerte.</p><div class="quote-contact"><a href="tel:+31645715137">06-45715137 <span>↗</span></a><a href="mailto:Info@oudenijewemesteigers.nl">Info@oudenijewemesteigers.nl <span>↗</span></a><a href="https://wa.me/31645715137">Stuur een WhatsApp <span>↗</span></a></div></div><div class="quote-card"><h3>Handig om alvast door te geven</h3><ul class="check-list"><li>Naam en contactgegevens</li><li>Plaats waar de steiger moet komen</li><li>Wanneer je de steiger nodig hebt</li><li>Lengte en gewenste werkhoogte, als je die weet</li><li>Of je montage en demontage wilt laten verzorgen</li><li>Foto's of een tekening van de situatie</li><li>Bijzonderheden over de klus of bereikbaarheid</li></ul><p>Weet je nog niet precies wat je nodig hebt? Geen probleem, we geven je graag advies.</p></div></section>
+<section class="page-gallery"><img src={img('steigerdelen-klaar-voor-opbouw-door-ons-team.jpg')} alt="Steigerdelen klaar voor montage" loading="lazy" /><img src={img('steiger-dakrand-woning-aanbouw-isolatieplaten-metselwerk.jpg')} alt="Steiger langs een woning in aanbouw" loading="lazy" /><img src={img('56bf01f56f702ef3eb01052ad34b81ef7c3e66e5.png')} alt="Steigermateriaal op locatie" loading="lazy" /></section>
+<section class="benefits-section"><div class="section-heading"><p class="section-kicker">NUCHTER ADVIES EN DUIDELIJKE AFSPRAKEN</p><h2>WAAROM OUDE NIJEWEME?</h2></div><div class="benefit-grid"><article><span class="benefit-number">01</span><h3>Inclusief opbouw</h3><p>Wij kunnen de steiger voor je opbouwen en na afloop weer demonteren.</p></article><article><span class="benefit-number">02</span><h3>Praktisch advies</h3><p>We denken mee over de juiste oplossing voor jouw situatie.</p></article><article><span class="benefit-number">03</span><h3>Duidelijke planning</h3><p>Korte lijnen en heldere afspraken over levering en uitvoering.</p></article></div></section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand"><img src={img('Logo.svg')} alt="Oude Nijeweme Steigers en Bouw" /><p>Wij zijn Oude Nijeweme Steigers en Bouw. Een nuchter Twents bedrijf. Geen ingewikkelde verhalen of onnodige poespas. Waar we wel van houden? De handen uit de mouwen steken.</p></div>
+    <div><h3>Contact</h3><p><a href="https://maps.app.goo.gl/6Kjoc4BTuvCtGZWG9">Sevenhuijsenlaan 9<br />7608 SV Almelo</a></p><p><a href="tel:+31645715137">06-45715137</a><br /><a href="mailto:Info@oudenijewemesteigers.nl">Info@oudenijewemesteigers.nl</a></p></div>
+    <div><h3>Openingstijden</h3><p>Ma t/m vr 07:00 tot 20:00 uur,<br />za en zo gesloten</p><p><a href="tel:+31645715137">Bel 06-45715137</a><br /><a href="https://wa.me/31645715137">WhatsApp</a></p></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Oude Nijeweme Steigers en Bouw B.V.</span><div><a href={page('cookiebeleid/')}>Cookiebeleid</a><a href={page('privacybeleid/')}>Privacybeleid</a><span>Website door: <a href="https://twentewebdesigners.nl/">TwenteWebDesigners</a></span></div></div>
+</footer>
+<a class="whatsapp-float" href="https://wa.me/31645715137" aria-label="Stel je vraag via Whatsapp">Stel je vraag via Whatsapp <span>↗</span></a>
+</body>
+</html>
