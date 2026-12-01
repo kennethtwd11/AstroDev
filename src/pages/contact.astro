@@ -1,6 +1,32 @@
 ---
 import '../styles/global.css';
-const title = 'Contact';
+const base = import.meta.env.BASE_URL;
+const img = (name) => base + '/images/' + name;
+const page = (name = '') => base + '/' + name;
 ---
 <!doctype html>
-<html lang="nl-NL"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>{title} | Oude Nijeweme Steigers</title></head><body><header class="header"><a class="logo" href="/AstroDev/"><img src="/AstroDev/images/Logo.svg" alt="Oude Nijeweme Steigers en Bouw"/></a><nav><a href="/AstroDev/">Home</a><a href="/AstroDev/over-ons/">Over ons</a><a href="/AstroDev/steiger-huren/">Steiger huren</a><a href="/AstroDev/bouw/">Bouw</a><a href="/AstroDev/contact/">Contact</a></nav></header><main class="placeholder"><p class="eyebrow">OUDE NIJEWEME STEIGERS</p><h1>Contact</h1><p>Deze pagina wordt later verder uitgewerkt.</p><a class="button dark" href="/AstroDev/">Terug naar home ↗</a></main></body></html>
+<html lang="nl-NL">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Neem contact op met Oude Nijeweme Steigers en Bouw in Almelo. Bel, mail of stuur een WhatsApp-bericht." /><meta name="theme-color" content="#0B121F" /><title>Contact | Oude Nijeweme Steigers</title></head>
+<body>
+<header class="site-header">
+  <a class="brand" href={page()} aria-label="Oude Nijeweme Steigers - home"><img src={img('Logo.svg')} alt="Oude Nijeweme Steigers" /></a>
+  <nav aria-label="Hoofdnavigatie"><a href={page()}>Home</a><a href={page('over-ons/')}>Over ons</a><a href={page('steiger-huren/')}>Steiger huren</a><a href={page('bouw/')}>Bouw</a><a href={page('contact/')}>Contact</a></nav>
+  <a class="header-cta" href={page('steiger-offerte-aanvragen/')}>Offerte Aanvragen <span>↗</span></a>
+</header>
+<main>
+
+<section class="page-hero compact"><div class="page-hero-copy"><p class="hero-kicker">OUDE NIJEWEME STEIGERS EN BOUW</p><h1>CONTACT</h1><p class="hero-lead">U kunt altijd contact met ons opnemen. We denken graag met je mee.</p></div><img src={img('steigerdelen-klaar-voor-opbouw-door-ons-team.jpg')} alt="Steigermateriaal klaar voor opbouw" /></section>
+<section class="contact-layout"><div><p class="section-kicker">STUUR ONS EEN BERICHT</p><h2>We horen graag van je.</h2><p>Heb je een vraag over steigerverhuur, bouw of een aankomend project? Neem gerust contact op.</p><div class="contact-detail"><b>Telefoon</b><a href="tel:+31645715137">06-45715137</a></div><div class="contact-detail"><b>E-mail</b><a href="mailto:Info@oudenijewemesteigers.nl">Info@oudenijewemesteigers.nl</a></div><div class="contact-detail"><b>Adres</b><a href="https://maps.app.goo.gl/6Kjoc4BTuvCtGZWG9">Sevenhuijsenlaan 9, 7608 SV Almelo</a></div><a class="orange-button" href="https://wa.me/31645715137">Stel je vraag via WhatsApp <span>↗</span></a></div><div class="contact-photo"><img src={img('gevelsteiger-huren-woning-utrecht.jpg')} alt="Gevelsteiger bij een woningproject" loading="lazy" /><div><p class="section-kicker">OPENINGSTIJDEN</p><h3>Maandag t/m vrijdag</h3><p>07:00 tot 20:00 uur</p><h3>Zaterdag en zondag</h3><p>Gesloten</p></div></div></section>
+<section class="final-cta"><div><p class="section-kicker">DIRECT EEN PRIJS AANVRAGEN</p><h2>Weet je al wat je nodig hebt?</h2><p>Vraag vrijblijvend een offerte aan voor jouw klus.</p></div><a class="orange-button" href={page('steiger-offerte-aanvragen/')}>Offerte aanvragen <span>↗</span></a></section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand"><img src={img('Logo.svg')} alt="Oude Nijeweme Steigers en Bouw" /><p>Wij zijn Oude Nijeweme Steigers en Bouw. Een nuchter Twents bedrijf. Geen ingewikkelde verhalen of onnodige poespas. Waar we wel van houden? De handen uit de mouwen steken.</p></div>
+    <div><h3>Contact</h3><p><a href="https://maps.app.goo.gl/6Kjoc4BTuvCtGZWG9">Sevenhuijsenlaan 9<br />7608 SV Almelo</a></p><p><a href="tel:+31645715137">06-45715137</a><br /><a href="mailto:Info@oudenijewemesteigers.nl">Info@oudenijewemesteigers.nl</a></p></div>
+    <div><h3>Openingstijden</h3><p>Ma t/m vr 07:00 tot 20:00 uur,<br />za en zo gesloten</p><p><a href="tel:+31645715137">Bel 06-45715137</a><br /><a href="https://wa.me/31645715137">WhatsApp</a></p></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Oude Nijeweme Steigers en Bouw B.V.</span><div><a href={page('cookiebeleid/')}>Cookiebeleid</a><a href={page('privacybeleid/')}>Privacybeleid</a><span>Website door: <a href="https://twentewebdesigners.nl/">TwenteWebDesigners</a></span></div></div>
+</footer>
+<a class="whatsapp-float" href="https://wa.me/31645715137" aria-label="Stel je vraag via Whatsapp">Stel je vraag via Whatsapp <span>↗</span></a>
+</body>
+</html>
