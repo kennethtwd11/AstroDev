@@ -1,6 +1,35 @@
 ---
 import '../styles/global.css';
-const title = 'Bouw';
+const base = import.meta.env.BASE_URL;
+const img = (name) => base + '/images/' + name;
+const page = (name = '') => base + '/' + name;
 ---
 <!doctype html>
-<html lang="nl-NL"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>{title} | Oude Nijeweme Steigers</title></head><body><header class="header"><a class="logo" href="/AstroDev/"><img src="/AstroDev/images/Logo.svg" alt="Oude Nijeweme Steigers en Bouw"/></a><nav><a href="/AstroDev/">Home</a><a href="/AstroDev/over-ons/">Over ons</a><a href="/AstroDev/steiger-huren/">Steiger huren</a><a href="/AstroDev/bouw/">Bouw</a><a href="/AstroDev/contact/">Contact</a></nav></header><main class="placeholder"><p class="eyebrow">OUDE NIJEWEME STEIGERS</p><h1>Bouw</h1><p>Deze pagina wordt later verder uitgewerkt.</p><a class="button dark" href="/AstroDev/">Terug naar home ↗</a></main></body></html>
+<html lang="nl-NL">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Oude Nijeweme Steigers en Bouw helpt bij nieuwbouw, verbouw en renovatie met Twentse nuchterheid en duidelijk overleg." /><meta name="theme-color" content="#0B121F" /><title>Bouw | Oude Nijeweme Steigers</title></head>
+<body>
+<header class="site-header">
+  <a class="brand" href={page()} aria-label="Oude Nijeweme Steigers - home"><img src={img('Logo.svg')} alt="Oude Nijeweme Steigers" /></a>
+  <nav aria-label="Hoofdnavigatie"><a href={page()}>Home</a><a href={page('over-ons/')}>Over ons</a><a href={page('steiger-huren/')}>Steiger huren</a><a href={page('bouw/')}>Bouw</a><a href={page('contact/')}>Contact</a></nav>
+  <a class="header-cta" href={page('steiger-offerte-aanvragen/')}>Offerte Aanvragen <span>↗</span></a>
+</header>
+<main>
+
+<section class="page-hero"><div class="page-hero-copy"><p class="hero-kicker">OUDE NIJEWEME STEIGERS EN BOUW</p><h1>BOUW</h1><p class="hero-lead">Nieuwbouw, verbouw of renovatie: wij helpen je graag met onze Twentse nuchterheid.</p><a class="orange-button" href={page('contact/')}>Neem contact op <span>↗</span></a></div><img src={img('steiger-dakrand-woning-aanbouw-isolatieplaten-metselwerk.jpg')} alt="Steiger langs een woning in aanbouw" /></section>
+<section class="page-intro"><div><p class="section-kicker">BOUWPLANNEN?</p><h2>Van idee naar<br /><span>uitvoering.</span></h2></div><div><p class="intro-lead">Je hebt plannen om te gaan bouwen. Misschien droom je van een compleet nieuw huis, of heeft je bedrijf gewoon meer ruimte nodig.</p><p>Wat je ook wilt doen, je zoekt een bouwer die normaal doet. Iemand die snapt wat jij wilt en die gewoon hard werkt om dat voor elkaar te krijgen. Oude Nijeweme Steigers en Bouw helpt je graag.</p></div></section>
+<section class="page-feature"><img src={img('gevelsteiger-huren-woning-utrecht.jpg')} alt="Steigerwerk bij een woningproject" loading="lazy" /><div><p class="section-kicker">NIEUWBOUW</p><h2>Ruimte voor nieuwe plannen.</h2><p>Nieuwbouw is een prachtig avontuur. Je kunt alles precies zo maken als jij wilt. Of het nu gaat om een woning of een bedrijfspand, een goed begin vraagt om duidelijke afspraken en een praktische aanpak.</p><p>We houden de lijntjes kort. We beloven geen dingen die we niet waar kunnen maken, maar zorgen ervoor dat het werk goed gebeurt.</p></div></section>
+<section class="page-feature reverse"><img src={img('steigermateriaal-opgeslagen-woning-aanbouw.jpg')} alt="Bouwmaterialen en steiger op locatie" loading="lazy" /><div><p class="section-kicker">VERBOUW</p><h2>Meer uit je huidige plek halen.</h2><p>Soms is verhuizen helemaal niet nodig. Met een goede verbouwing haal je veel meer uit je huidige plek, bijvoorbeeld met een uitbouw of extra verdieping.</p><p>We proberen de overlast zo klein mogelijk te houden en zorgen voor goed overleg tijdens het werk.</p></div></section>
+<section class="page-feature"><img src={img('steigerdelen-klaar-voor-opbouw-door-ons-team.jpg')} alt="Steigerdelen gereed voor werkzaamheden" loading="lazy" /><div><p class="section-kicker">RENOVATIE</p><h2>Een gebouw weer klaar voor de toekomst.</h2><p>Renovatie geeft een gebouw een tweede kans. We herstellen wat aandacht nodig heeft en maken het geheel weer klaar voor de komende jaren.</p><p>Bij bestaande panden kom je soms onverwachte dingen tegen. Dan trekken we aan de bel, overleggen we en zoeken we samen naar een oplossing.</p></div></section>
+<section class="final-cta"><div><p class="section-kicker">GEWOON GOED OVERLEG</p><h2>Plannen bespreken?</h2><p>We komen graag kijken of drinken een kop koffie om je ideeën te bespreken.</p></div><a class="orange-button" href={page('contact/')}>Neem contact op <span>↗</span></a></section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand"><img src={img('Logo.svg')} alt="Oude Nijeweme Steigers en Bouw" /><p>Wij zijn Oude Nijeweme Steigers en Bouw. Een nuchter Twents bedrijf. Geen ingewikkelde verhalen of onnodige poespas. Waar we wel van houden? De handen uit de mouwen steken.</p></div>
+    <div><h3>Contact</h3><p><a href="https://maps.app.goo.gl/6Kjoc4BTuvCtGZWG9">Sevenhuijsenlaan 9<br />7608 SV Almelo</a></p><p><a href="tel:+31645715137">06-45715137</a><br /><a href="mailto:Info@oudenijewemesteigers.nl">Info@oudenijewemesteigers.nl</a></p></div>
+    <div><h3>Openingstijden</h3><p>Ma t/m vr 07:00 tot 20:00 uur,<br />za en zo gesloten</p><p><a href="tel:+31645715137">Bel 06-45715137</a><br /><a href="https://wa.me/31645715137">WhatsApp</a></p></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Oude Nijeweme Steigers en Bouw B.V.</span><div><a href={page('cookiebeleid/')}>Cookiebeleid</a><a href={page('privacybeleid/')}>Privacybeleid</a><span>Website door: <a href="https://twentewebdesigners.nl/">TwenteWebDesigners</a></span></div></div>
+</footer>
+<a class="whatsapp-float" href="https://wa.me/31645715137" aria-label="Stel je vraag via Whatsapp">Stel je vraag via Whatsapp <span>↗</span></a>
+</body>
+</html>
